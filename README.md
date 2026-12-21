@@ -5,6 +5,12 @@
 
 纯 KernelSU 原生实现的核心破解：**不依赖 LSPosed / Xposed**，安装时**动态解析** `services.jar` 的 dex 并打桩，`post-fs-data` 阶段 bind mount 到 `/system/framework/services.jar`，不修改系统分区。
 
+## 安装 / 下载
+
+- **最新版下载**：[GitHub Releases](https://github.com/QQ1135424526/corepatch_native/releases/latest)（或点页面顶部 Release 徽章直达），下载 `corepatch_native-<versionCode>-<version>.zip`
+- KernelSU 系管理器 → 模块 → 从本地安装 → 选择 zip → 重启
+- 也可在 KSU 管理器「在线模块」中搜索「核心破解·原生版」直接安装（上架审核通过后）
+
 ## v3.0.0 新特性
 
 - **双架构**：内置 arm64 + arm32 两个静态打桩器，按 `ro.product.cpu.abi` 自动选择，覆盖 64/32 位设备
