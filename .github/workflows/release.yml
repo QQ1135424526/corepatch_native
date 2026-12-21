@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+
+      - name: Build corepatch binaries
+        run: |
+          mkdir -p module/bin
+          zig cc -target aarch64-linux-musl -Os -static -s -o module/bin/corepatch module/src/corepatch.c
+          zig cc -target arm-linux-musleabi -Os -static -s -o module/bin/corepatch_arm32 module/src/corepatch.c
+          ls -l module/bin
+
+      - uses: KernelSU-Modules/tools/actions/module-release@e0ac1a6193e698beac3c2fc47dec88d180efca8a
+        id: release
+        with:
+          module-dir: module
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          generate-release-notes: true
+
+      - env:
+          ASSET_NAME: ${{ steps.release.outputs.asset-name }}
+          SHA256: ${{ steps.release.outputs.sha256 }}
+          RELEASE_URL: ${{ steps.release.outputs.release-url }}
+        run: |
+          echo "Published ${ASSET_NAME}"
+          echo "sha256 ${SHA256}"
+          echo "${RELEASE_URL}"
