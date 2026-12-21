@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>核心破解·原生版</title>
+<style>
+  :root {
+    --bg: #0f1115; --card: #1a1d24; --card2: #22262f; --line: #2c313c;
+    --text: #e8eaed; --sub: #9aa0aa; --accent: #4ade80; --accent2: #38bdf8;
+    --warn: #fbbf24; --danger: #f87171; --shadow: 0 4px 18px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f2f4f8; --card: #ffffff; --card2: #f7f9fc; --line: #e2e6ed;
+      --text: #1a1d24; --sub: #6b7280; --accent: #16a34a; --accent2: #0284c7;
+      --warn: #d97706; --danger: #dc2626; --shadow: 0 4px 18px rgba(0,0,0,.08);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    padding: 18px 16px calc(24px + env(safe-area-inset-bottom)); max-width: 620px; margin: 0 auto;
+  }
+  .head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 13px; flex: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 800; color: #08130d; box-shadow: var(--shadow);
+  }
+  .head h1 { font-size: 19px; font-weight: 700; letter-spacing: .3px; }
+  .head .sub { font-size: 12px; color: var(--sub); margin-top: 2px; }
+
+  .banner {
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow);
+    background: var(--card); border: 1px solid var(--line);
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--sub); }
+  .dot.ok { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .dot.warn { background: var(--warn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 22%, transparent); }
+  .dot.err { background: var(--danger); box-shadow: 0 0 0 4px color-mix(in srgb, var(--danger) 22%, transparent); }
+  .banner .t { font-size: 15px; font-weight: 700; }
+  .banner .d { font-size: 12px; color: var(--sub); margin-top: 2px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; box-shadow: var(--shadow);
+  }
+  .card .k { font-size: 11px; color: var(--sub); margin-bottom: 4px; }
+  .card .v { font-size: 13px; font-weight: 600; word-break: break-all; }
+  .card.wide { grid-column: 1 / -1; }
+
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  button {
+    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    padding: 12px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--card2); color: var(--text); transition: .15s;
+  }
+  button:hover { filter: brightness(1.12); }
+  button:active { transform: scale(.98); }
+  button.primary { background: var(--accent); color: #08130d; border-color: transparent; }
+  button.ghost { background: transparent; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+
+  .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .tab {
+    font-size: 12px; padding: 7px 14px; border-radius: 9px; cursor: pointer;
+    background: var(--card2); color: var(--sub); border: 1px solid var(--line);
+  }
+  .tab.on { color: var(--text); background: var(--card); border-color: var(--accent2); }
+  pre {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px; font-size: 11.5px; line-height: 1.65; overflow-x: auto;
+    white-space: pre-wrap; word-break: break-all; min-height: 120px;
+    font-family: ui-monospace, "SF Mono", Consolas, monospace; color: var(--sub);
+    box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .foot { font-size: 11px; color: var(--sub); text-align: center; line-height: 1.8; }
+  .foot details { margin-top: 10px; text-align: left; }
+  .foot summary { cursor: pointer; text-align: center; color: var(--accent2); }
+  .foot code { color: var(--text); }
+  .spin { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line);
+    border-top-color: var(--accent); border-radius: 50%; animation: sp .7s linear infinite; vertical-align: -2px; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="logo">核</div>
+    <div>
+      <h1>核心破解 · 原生版</h1>
+      <div class="sub">KernelSU 动态打桩 · 无需 LSPosed · v3.0.0</div>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div class="dot" id="dot"></div>
+    <div>
+      <div class="t" id="statusTitle">正在读取状态…</div>
+      <div class="d" id="statusDesc">—</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="k">设备 / 型号</div><div class="v" id="vDevice">—</div></div>
+    <div class="card"><div class="k">系统版本</div><div class="v" id="vOs">—</div></div>
+    <div class="card"><div class="k">Android / ABI</div><div class="v" id="vAbi">—</div></div>
+    <div class="card"><div class="k">挂载状态</div><div class="v" id="vMount">—</div></div>
+    <div class="card wide"><div class="k">系统 services.jar MD5</div><div class="v" id="vMd5">—</div></div>
+  </div>
+
+  <div class="btns">
+    <button class="primary" id="btnRefresh">刷新状态</button>
+    <button id="btnRepatch">重新打桩</button>
+    <button id="btnLogs">查看日志</button>
+    <button class="ghost" id="btnUnmount">临时卸载挂载</button>
+  </div>
+
+  <div class="tabs">
+    <div class="tab on" data-log="patchlog">打桩日志</div>
+    <div class="tab" data-log="bootlog">启动日志</div>
+  </div>
+  <pre id="logBox">点击「查看日志」或「刷新状态」加载…</pre>
+
+  <div class="foot">
+    模块页「执行」按钮也可查看状态。重新打桩后需重启生效。<br>
+    <details>
+      <summary>打桩目标与说明</summary>
+      <p style="margin-top:10px;text-align:left">
+        核心（必需）：<code>verifySignatures</code>、<code>checkDowngrade</code>×3、
+        <code>canJoinSharedUserId</code>、<code>doesSignatureMatchForPermissions</code>、
+        <code>assertMinSignatureSchemeIsValid</code>、<code>checkUpgradeKeySetLocked</code>、
+        <code>shouldCheckUpgradeKeySetLocked</code>。<br><br>
+        扩展/旧版备用：验证服务开关、ADB 验证、<code>isDowngradePermitted</code>、
+        Android 9~13 的 PMS 单体类路径等，存在即打桩。<br><br>
+        若 7 个核心目标已全部是桩（ROM 内置核心破解），模块自动跳过，不改动系统。
+      </p>
+    </details>
+  </div>
+
+<script type="module">
+// 兼容层：优先 kernelsu ESM，降级到全局 ksu.exec
+let execFn = null;
+try {
+  const ks = await import('kernelsu');
+  execFn = ks.exec;
+  if (ks.moduleInfo) {
+    try { const mi = ks.moduleInfo(); if (mi && mi.moduleId) window.__mid = mi.moduleId; } catch(e){}
+  }
+} catch (e) {}
+if (!execFn && window.ksu && window.ksu.exec) {
+  execFn = (cmd) => window.ksu.exec(cmd);
+}
+if (!execFn) {
+  execFn = async () => ({ errno: 1, stdout: '', stderr: 'WebUI API 不可用' });
+}
+const MODDIR = '/data/adb/modules/' + (window.__mid || 'corepatch_native');
+async function run(cmd) {
+  try {
+    const r = await execFn(cmd);
+    if (r && typeof r === 'object') return (r.stdout || '') + (r.stderr ? '\n[err] ' + r.stderr : '');
+    return String(r || '');
+  } catch (e) { return '[ERR] ' + e.message; }
+}
+function parse(text) {
+  const o = {};
+  text.split('\n').forEach(l => { const i = l.indexOf('='); if (i > 0) o[l.slice(0,i)] = l.slice(i+1); });
+  return o;
+}
+const $ = id => document.getElementById(id);
+let curLog = 'patchlog';
+
+async function refresh() {
+  $('btnRefresh').disabled = true;
+  $('btnRefresh').innerHTML = '<span class="spin"></span> 读取中';
+  const d = parse(await run('sh ' + MODDIR + '/webui.sh status'));
+  $('vDevice').textContent = [d.device, d.model].filter(Boolean).join(' / ') || '—';
+  $('vOs').textContent = [d.incremental, 'Android ' + (d.android||'?')].filter(Boolean).join('\n') || '—';
+  $('vAbi').textContent = [d.android ? 'Android ' + d.android : '—', d.abi].filter(Boolean).join(' / ') || '—';
+  $('vMd5').textContent = d.system_md5 || '—';
+  const dot = $('dot'), t = $('statusTitle'), desc = $('statusDesc');
+  if (d.mode === 'rom_builtin') {
+    dot.className = 'dot ok'; t.textContent = '核心破解已内置';
+    desc.textContent = '系统 services.jar 已带核心破解，模块跳过替换（no-op）';
+    $('vMount').textContent = '无需挂载';
+  } else if (d.mode === 'patched') {
+    if (d.mounted === '1') {
+      dot.className = 'dot ok'; t.textContent = '核心破解已生效';
+      desc.textContent = '补丁版 services.jar 已通过 bind mount 覆盖系统文件';
+    } else {
+      dot.className = 'dot warn'; t.textContent = '补丁已就绪，待重启';
+      desc.textContent = '重启后由 post-fs-data 自动挂载生效';
+    }
+    $('vMount').textContent = d.mounted === '1' ? '已挂载 (bind mount)' : '未挂载';
+  } else {
+    dot.className = 'dot err'; t.textContent = '尚未打桩';
+    desc.textContent = '请重新刷入模块或重启触发 post-fs-data';
+    $('vMount').textContent = '—';
+  }
+  $('btnRefresh').disabled = false;
+  $('btnRefresh').textContent = '刷新状态';
+  await loadLog();
+}
+async function loadLog() {
+  $('logBox').textContent = '加载中…';
+  $('logBox').textContent = await run('sh ' + MODDIR + '/webui.sh ' + curLog);
+}
+$('btnRefresh').onclick = refresh;
+$('btnLogs').onclick = loadLog;
+$('btnRepatch').onclick = async () => {
+  if (!confirm('清除打桩状态并重新打桩？需要重启设备才能生效。')) return;
+  const r = await run('sh ' + MODDIR + '/webui.sh repatch');
+  alert(r.trim()); refresh();
+};
+$('btnUnmount').onclick = async () => {
+  const r = await run('sh ' + MODDIR + '/webui.sh unmount');
+  alert(r.trim()); refresh();
+};
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+    tab.classList.add('on'); curLog = tab.dataset.log; loadLog();
+  };
+});
+refresh();
+</script>
+</body>
+</html>
