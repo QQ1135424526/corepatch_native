@@ -1,5 +1,8 @@
 # 核心破解·原生版（corepatch_native）
 
+[![Release](https://img.shields.io/github/v/release/QQ1135424526/corepatch_native?style=flat-square&label=release)](https://github.com/QQ1135424526/corepatch_native/releases/latest)
+
+
 纯 KernelSU 原生实现的核心破解：**不依赖 LSPosed / Xposed**，安装时**动态解析** `services.jar` 的 dex 并打桩，`post-fs-data` 阶段 bind mount 到 `/system/framework/services.jar`，不修改系统分区。
 
 ## v3.0.0 新特性
