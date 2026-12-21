@@ -1,0 +1,6 @@
+id=corepatch_native
+name=核心破解·原生版
+version=v3.0.0
+versionCode=30000
+author=萬里qin
+description=纯 KernelSU 原生核心破解：内置 arm64/arm32 双架构打桩器，安装时动态解析 services.jar 的 dex，按「类名+方法名+返回类型」自动打桩 CorePatch 同源校验方法（含 Android 9~17 多版本备用路径），重算 dex 校验和后由 post-fs-data 挂载，不依赖 LSPosed/Xposed，不改系统分区；OTA 后自动重打。自带 WebUI 控制面板：查看状态/日志、重新打桩、临时卸载挂载。模块页点「执行」或面板查看。
