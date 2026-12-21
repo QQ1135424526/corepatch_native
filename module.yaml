@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/KernelSU-Modules/tools/main/schemas/module.schema.json
+# KernelSU Modules metadata. Reference: https://developers.kernelsu.org/docs/module-yaml
+# version / versionCode come from module/module.prop inside the release ZIP, not from this file.
+schemaVersion: 1
+id: corepatch_native
+name: 核心破解·原生版
+summary: "纯 KernelSU 原生核心破解：安装时动态解析 services.jar 的 dex 并自动打桩签名校验/降级安装方法，重算校验和后挂载生效，不依赖 LSPosed/Xposed，不改系统分区；双架构、支持 Android 9~17、自带 WebUI 面板。"
+description: README.md
+license: MIT
+homepage: https://github.com/QQ1135424526/corepatch_native
+support: https://github.com/QQ1135424526/corepatch_native/issues
+tags: [corepatch, signature, downgrade, xiaomi, hyperos, kernelsu, webui]
+metamodule: false
+
+authors:
+  - name: 萬里qin
+    url: https://github.com/QQ1135424526
+
+compatibility:
+  androidMinApi: 28
+  architectures: [arm64-v8a, armeabi-v7a]
+
+release:
+  assetPattern: "corepatch_native-*.zip"
